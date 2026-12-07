@@ -1,0 +1,2 @@
+# Preserve raw command output without whitespace rewriting.
+*.log -whitespace

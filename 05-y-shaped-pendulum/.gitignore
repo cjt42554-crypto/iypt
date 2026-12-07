@@ -1,0 +1,25 @@
+# Python caches and local tool state
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local environments and generated output
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+runs/
+outputs/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+*~
+
+# Disposable exploration output; important evidence must be retained explicitly.
+/90_探索工作区/_scratch/

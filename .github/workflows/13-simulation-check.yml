@@ -1,0 +1,37 @@
+name: IYPT 13 · Scientific core checks
+
+on:
+  push:
+    paths: ['13-vortex-pendulum/02_模拟程序/**', '13-vortex-pendulum/01_最终理论/**', '13-vortex-pendulum/tools/check_markdown_math.py', '.github/workflows/13-simulation-check.yml']
+  pull_request:
+    paths: ['13-vortex-pendulum/02_模拟程序/**', '13-vortex-pendulum/01_最终理论/**', '13-vortex-pendulum/tools/check_markdown_math.py', '.github/workflows/13-simulation-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iypt-13-scientific-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formal-program:
+    name: Complete formal program validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 13-vortex-pendulum/02_模拟程序
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 13-vortex-pendulum/02_模拟程序/package-lock.json
+      - name: Install formal program dependencies
+        run: npm ci
+      - name: Run the complete formal validation gate
+        run: npm run validate
